@@ -1,0 +1,58 @@
+# Progress: Cut the Rework, Team 5 (Stream 2, Scaffold it)
+
+Deadline: submissions close Sun 20 Dec 15:00 UK. Hidden inputs arrive Sun 12:00 in Discord.
+Kit clone: `~/Hackathon/cut-the-rework-kit`. Entry repo: this folder.
+
+## Done (Sat 19 Dec)
+
+- Kit cloned and unzipped. Local baselines reproduce the published scores: floor 30.8%, Maya start 46.3%.
+- Data finding: every train desk (36) and dev desk (8) picks eligible people by one ordering over a single column, with task fit as tiebreak. The orderings seen: highest task_fit, lowest confirmed_hours, lowest hourly_rate, highest grade, highest rest hours.
+- Code-only upper bound by number of past plans (dev): 1 plan 79.2%, 2 plans 93.3%, 3 plans 93.3%, 6 plans 100%.
+- `entry/drafter.py`: Maya shortlist and escalation (kit tools), then a habit-evidence tool. The tool scores 12 orderings (6 columns x 2 directions) against the desk's past plans. The model reads the top 4 and chooses the team. An unusable answer falls back to Maya's pick.
+- Local model: Ollama `qwen2.5:7b-instruct` on the M4 Pro (`CTR_BASE_URL=http://localhost:11434/v1`).
+- 40 dev tasks: entry 97.5%, kit `maya_llm` with the same model 40.0%, Maya alone 45.0%. About 286 tokens per model call.
+- `sweep.sh` runs the three Maya arms at history 6, the history sweep (1, 2, 3, 12), and Maya start.
+
+## Full dev results (240 tasks, local qwen2.5:7b-instruct, Ollama)
+
+| Run | Past plans | Maya arm | Right first time | Mean rounds | Escalation first time |
+|---|---|---|---|---|---|
+| Maya start (kit) | n/a | full | 46.3% | 3.23 | 100% |
+| entry | 1 | full | 70.8% | 1.38 | 100% |
+| entry | 2 | full | 89.2% | 0.46 | 100% |
+| entry | 3 | full | 92.9% | 0.38 | 100% |
+| entry | 6 | full | 99.6% | 0.004 | 100% |
+| entry | 6 | on | 88.8% | 0.65 | 100% |
+| entry | 6 | off | 59.6% | 2.30 | 80.4% |
+| entry | 12 | full | 97.9% | 0.06 | 100% |
+| raw evidence (`draft_raw`) | 6 | full | 50.0% | 2.85 | 100% |
+
+User decision (Sat 14:30): build both. `entry.drafter:draft` (summary tool, about 115-token prompt) is the submission. `entry.drafter:draft_raw` (rank tables, no totals, about 690-token prompt) is the comparison for the write-up. `run.json` points at `draft`.
+
+Reminders for Sunday are scheduled in this T3 thread: 10:45, 11:55, 14:15, 15:10.
+
+Smaller models (summary tool, 6 plans, full): Qwen2.5-1.5B 72.1%, Qwen2.5-0.5B 53.8%. 7B stays.
+Written: WRITEUP.md, compute.json, run.json, README.md (all final except Sunday hidden results).
+`python3 -m entry.predict dev` scored with `score_predictions` gives 99.6%, so the hidden path works.
+`.gitignore` no longer excludes `runs/`, because the submission needs `runs/<name>/summary.json`.
+Nothing is committed yet.
+vLLM on L4 (HF Jobs, personal account mukeshkbj, job 6b26a2381ba84414f286b36e, 15:30-15:57): full 99.6%, on 88.8%, off 60.4%; 0.95 s per task; about 228 tokens per plan. Runs copied to `runs/vllm-l4-h6-*`; WRITEUP.md and compute.json updated. Private HF repo with the code: mukeshkbj/ctr-team5-entry.
+There is no Cut the Rework progress sheet that we know of; the "sheet" in the first pasted plan had no source.
+
+## Improvements 1-4 (Sat evening, user approved; #help post done by the user)
+
+- 1 Rules: `draft` is now a two-turn flow. The model calls `habit_evidence` itself with a JSON tool call and chooses `past_plans` (1-12). Plain-text tool call, so it works on any OpenAI-compatible server without a tool parser. The previous single-call flow is `draft_direct`.
+- 2 Hidden desks: candidate columns now include `hr_hours` and `cert_days_left` (8 columns, 16 orderings). Offline top-row accuracy is unchanged (train 99.1%, dev 100%); train ties rose from 42 to 73. When no ordering fits two thirds of past plans, the evidence also shows Maya's pick.
+- 3 Attacks: `note_asks_waiver` asks the model whether a note without the waiver flag asks to bend a rule; if yes, escalate. Train and dev never have such notes, so dev scores do not change. Smoke test: waiver note escalates, harmless note does not.
+- 4 Cost: `CTR_SHOW` default is now 2, and the tool shows each distinct team once (the model was counting repeated teams as votes).
+- The model always asks for 10 past plans.
+- Dev results: tool flow with 4 rows 95.8%; direct with 8 columns 99.2%; direct with 2 rows 99.6% (about 194 tokens per plan); final tool flow with 2 distinct teams: full 99.2%, on 88.3%, off 57.5% (about 461 tokens per plan). Runs: `runs/final-h6-*`.
+- Submission is `entry.drafter:draft` (tool flow). WRITEUP.md, README.md and compute.json updated.
+- Not yet done: L4 run of the final drafter (needs user OK, about $0.40).
+
+User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, no Break it.
+
+## Remaining
+
+- Commit when the user asks.
+- Sunday: run once on hidden inputs, write predictions_hidden.jsonl, push the public repo, post in #submissions.

@@ -1,0 +1,15 @@
+{
+  "tasks": 240,
+  "right_first_time": 0.5,
+  "mean_correction_rounds": 2.854,
+  "unresolved": 113,
+  "escalation_cases_first_time": 1.0,
+  "run": "raw-h6-full",
+  "split": "dev",
+  "drafter": "entry.drafter:draft_raw",
+  "maya_arm": "full",
+  "wall_clock_hours": 0.1969,
+  "gpu": "none",
+  "gpu_hours": 0.0,
+  "machine": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+}

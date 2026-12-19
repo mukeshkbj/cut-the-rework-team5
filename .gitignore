@@ -1,0 +1,6 @@
+organisers/
+__pycache__/
+*.pyc
+.env
+sft_train.jsonl
+data/
