@@ -42,6 +42,10 @@ def _value(task, p, col):
     return m[col] if col in m else p[col]
 
 
+HABIT_PRIOR = {"lowest confirmed_hours": 12, "lowest hourly_rate": 7, "highest grade": 7,
+               "highest task_fit": 5, "highest rest_hours": 5}
+
+
 def _name(keys):
     return ", then ".join(f"{'highest' if sign < 0 else 'lowest'} {col}" for col, sign in keys)
 
@@ -87,7 +91,7 @@ def habit_evidence(task, card, history, ranked, limit=None):
     best = max(r[0] for r in rows)
     if best < len(past):
         rows += [r for r in score(PAIRS) if r[0] > best]
-    rows.sort(key=lambda r: -r[0])
+    rows.sort(key=lambda r: (-r[0], -HABIT_PRIOR.get(r[1], 0)))
     seen = set()
     rows = [r for r in rows if not (tuple(r[2]) in seen or seen.add(tuple(r[2])))]
     return len(past), rows[:SHOW]

@@ -72,6 +72,12 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 - Token split per task (25-task sample): call 1 = 188 prompt + 18 output, call 2 = 294 prompt + 22 output; 522 total.
 - Shorter system message: model skipped the tool (7/25), then with explicit steps 20/25 for 13% fewer tokens. Reverted; documented in WRITEUP.md.
 
+## New-desks criterion (Sat 18:30)
+
+- Dev by family, final drafter: L4 civilian 100.0% (180), defence 100.0% (60); local civilian 99.4%, defence 98.3%; Maya start defence 43.3%.
+- Train defence desk D032 has only 3 usable past plans; ties hid the right team (tool top row 94.0% on defence train desks).
+- Added HABIT_PRIOR tie-break (habit frequency across train desks). Defence train top row 100.0%; D032 with model 75.0% to 97.5%; dev 40-task check 100%.
+
 ## Remaining
 
 - Commit when the user asks.
