@@ -1,0 +1,15 @@
+{
+  "tasks": 240,
+  "right_first_time": 0.5792,
+  "mean_correction_rounds": 2.379,
+  "unresolved": 94,
+  "escalation_cases_first_time": 0.8043,
+  "run": "final-l4-h6-off",
+  "split": "dev",
+  "drafter": "entry.drafter:draft",
+  "maya_arm": "off",
+  "wall_clock_hours": 0.4183,
+  "gpu": "L4",
+  "gpu_hours": 0.4183,
+  "machine": "Linux-6.12.120-145.219.amzn2023.x86_64-x86_64-with-glibc2.35"
+}

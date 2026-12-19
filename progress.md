@@ -48,9 +48,23 @@ There is no Cut the Rework progress sheet that we know of; the "sheet" in the fi
 - The model always asks for 10 past plans.
 - Dev results: tool flow with 4 rows 95.8%; direct with 8 columns 99.2%; direct with 2 rows 99.6% (about 194 tokens per plan); final tool flow with 2 distinct teams: full 99.2%, on 88.3%, off 57.5% (about 461 tokens per plan). Runs: `runs/final-h6-*`.
 - Submission is `entry.drafter:draft` (tool flow). WRITEUP.md, README.md and compute.json updated.
-- Not yet done: L4 run of the final drafter (needs user OK, about $0.40).
+- L4 run of the final drafter (job 6b26b973b24e6835cb5b261e, 17:10-17:59): full 100.0%, on 89.2%, off 57.9%; 1.78 s per task; 417 tokens per plan. compute.json: eval 1.26 GPU hours.
 
 User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, no Break it.
+
+## Kickoff recording (transcribed Sat 17:20)
+
+- Notes that ask to bend a rule "could be a trap; use your own judgment". The note check covers this.
+- "No hard coding any rules or habits"; "your model can call helpers like a function that checks for certificates expired". This supports the model-called tool.
+- Hidden desks are "more defence focused", with staffing requirements that "can be quite interesting". Risk: a habit that is not one ordering over one column.
+- Spoken weights: holds up 15-20%, new desks 15-20%, cost 10-20%. Top five present for 5 to 15 minutes.
+- Tracks were assigned per person inside each team; the team and track slide and the deck were to be sent after the call. We do not have the deck.
+
+## Two-column habits (Sat 17:00-17:30)
+
+- Tool now adds 56 two-column orderings (grade or clearance first) only when they beat every single column. Real desks unchanged: dev top row 100% with 0 ties, train 99.1%; 40-task model check 100%.
+- Synthetic two-column dev desks, 65 tasks: tool top row 100%, model right first time 98.5%. Single columns only: about 66% top row (train, offline).
+- docs/EXPLAINER.md written by a Sonnet 5.5 subagent (kit, Maya, our improvement).
 
 ## Remaining
 

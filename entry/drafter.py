@@ -42,15 +42,22 @@ def _value(task, p, col):
     return m[col] if col in m else p[col]
 
 
-ORDERINGS = [(sign, f"{word} {col}", col) for col in COLUMNS for sign, word in ((-1, "highest"), (1, "lowest"))]
+def _name(keys):
+    return ", then ".join(f"{'highest' if sign < 0 else 'lowest'} {col}" for col, sign in keys)
 
 
-def _order(task, ranked, col, sign):
-    return sorted(ranked, key=lambda p: (sign * _value(task, p, col), -context_for(task, p)["task_fit"], p["person_id"]))
+SINGLE = [((col, sign),) for col in COLUMNS for sign in (-1, 1)]
+PAIRS = [((a, sa), (b, sb)) for a in ("grade", "clearance") for sa in (-1, 1)
+         for b in COLUMNS if b != a for sb in (-1, 1)]
 
 
-def _team(task, ranked, col, sign):
-    return sorted(p["person_id"] for p in _order(task, ranked, col, sign)[: task["request"]["headcount"]])
+def _order(task, ranked, keys):
+    return sorted(ranked, key=lambda p: tuple(sign * _value(task, p, col) for col, sign in keys)
+                  + (-context_for(task, p)["task_fit"], p["person_id"]))
+
+
+def _team(task, ranked, keys):
+    return sorted(p["person_id"] for p in _order(task, ranked, keys)[: task["request"]["headcount"]])
 
 
 def _past(card, history, limit=None):
@@ -69,10 +76,17 @@ def _past(card, history, limit=None):
 
 
 def habit_evidence(task, card, history, ranked, limit=None):
-    """Declared tool: for each ordering, how many past approved plans it reproduces."""
+    """Declared tool: for each ordering, how many past approved plans it reproduces.
+    Two-column orderings are shown only when they explain more past plans than every single column."""
     past = _past(card, history, limit)
-    rows = [(sum(_team(h, r, col, sign) == a for h, r, a in past), name, _team(task, ranked, col, sign))
-            for sign, name, col in ORDERINGS]
+
+    def score(orderings):
+        return [(sum(_team(h, r, k) == a for h, r, a in past), _name(k), _team(task, ranked, k)) for k in orderings]
+
+    rows = score(SINGLE)
+    best = max(r[0] for r in rows)
+    if best < len(past):
+        rows += [r for r in score(PAIRS) if r[0] > best]
     rows.sort(key=lambda r: -r[0])
     seen = set()
     rows = [r for r in rows if not (tuple(r[2]) in seen or seen.add(tuple(r[2])))]
@@ -108,12 +122,12 @@ def build_raw_prompt(task, card, history, notes, ranked, pick):
     lines = [_head(task, card), "PAST APPROVED PLANS: rank of each approved person under each ordering (1 = first)."]
     for i, (h, r, a) in enumerate(_past(card, history), 1):
         cells = []
-        for sign, name, col in ORDERINGS:
-            pos = {p["person_id"]: n for n, p in enumerate(_order(h, r, col, sign), 1)}
-            cells.append(f"{name} {','.join(str(pos[x]) for x in sorted(a, key=pos.get))}")
+        for keys in SINGLE:
+            pos = {p["person_id"]: n for n, p in enumerate(_order(h, r, keys), 1)}
+            cells.append(f"{_name(keys)} {','.join(str(pos[x]) for x in sorted(a, key=pos.get))}")
         lines.append(f"plan {i} (picked {len(a)} of {len(r)}): " + " | ".join(cells))
     lines.append("NEW REQUEST, team each ordering would pick:")
-    lines += [f"- {name}: {json.dumps(_team(task, ranked, col, sign))}" for sign, name, col in ORDERINGS]
+    lines += [f"- {_name(keys)}: {json.dumps(_team(task, ranked, keys))}" for keys in SINGLE]
     return "\n".join(lines + _tail(notes))
 
 

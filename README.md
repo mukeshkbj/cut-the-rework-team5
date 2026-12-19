@@ -2,7 +2,7 @@
 
 Qwen2.5-7B-Instruct with no training. Maya builds the shortlist. The model calls a habit-evidence tool, which tests 16 orderings against the desk's past plans, and then chooses the team. See [WRITEUP.md](WRITEUP.md).
 
-Dev: 99.2% right first time (Maya start: 46.3%).
+Dev: 100.0% right first time on an L4 with vLLM, 99.2% locally (Maya start: 46.3%).
 
 ## Rerun
 

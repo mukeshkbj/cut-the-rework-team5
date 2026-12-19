@@ -1,1 +1,1 @@
-{"model": "Qwen/Qwen2.5-7B-Instruct", "licence": "Apache-2.0", "params_b": 7.6, "gpu": "L4 (Hugging Face Jobs, vLLM 0.11.0, --dtype half)", "train_gpu_hours": 0.0, "eval_gpu_hours": 0.45, "tokens_per_plan": 461}
+{"model": "Qwen/Qwen2.5-7B-Instruct", "licence": "Apache-2.0", "params_b": 7.6, "gpu": "L4 (Hugging Face Jobs, vLLM 0.11.0, --dtype half)", "train_gpu_hours": 0.0, "eval_gpu_hours": 1.26, "tokens_per_plan": 417}

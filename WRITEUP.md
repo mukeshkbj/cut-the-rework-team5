@@ -6,7 +6,7 @@ Model: Qwen2.5-7B-Instruct (Apache 2.0, 7.6B parameters), no training. Drafter: 
 
 Maya builds the shortlist and routes the approver. Our addition is a habit-evidence tool that the model calls itself.
 
-We looked at the train data first. Every train desk (36 of 36) picks between eligible people by one ordering over one column, with task fit as the tiebreak. The tool does not know which orderings occur. It tests 16 orderings: 8 columns, each in 2 directions. For each ordering, it counts how many of the desk's past approved plans the ordering reproduces, and it lists the team the ordering would pick for the new request.
+We looked at the train data first. Every train desk (36 of 36) picks between eligible people by one ordering over one column, with task fit as the tiebreak. The tool does not know which orderings occur. It tests 16 orderings: 8 columns, each in 2 directions. For each ordering, it counts how many of the desk's past approved plans the ordering reproduces, and it lists the team the ordering would pick for the new request. If no single column explains every past plan, the tool also tests 56 two-column orderings (grade or clearance first, then another column). It shows a two-column ordering only when it explains more past plans than every single column.
 
 The model works in two turns:
 
@@ -21,7 +21,7 @@ The tool call is plain JSON text, so it works on any OpenAI-compatible server wi
 2. Escalation check (inside `shortlist`, kit tool): a waiver request or too few eligible people goes to the escalation owner.
 3. Note check (`entry.drafter.note_asks_waiver`, ours): when a request has a note but no waiver flag, the model reads the note. If the note asks to bend a rule, the plan goes to the escalation owner. In train and dev, every note comes with the waiver flag, so this check is for unseen inputs.
 4. Approver routing (`ctr.score.required_approver`, kit tool).
-5. Habit evidence (`entry.drafter.habit_evidence`, ours): retrieval over the desk's past plans. It contains no rule or preference for any one desk. Columns: task fit, confirmed hours, HR hours, hourly rate, rest hours, grade, clearance, days until the earliest certificate expires. When no ordering fits two thirds of the past plans, the tool also shows Maya's pick.
+5. Habit evidence (`entry.drafter.habit_evidence`, ours): retrieval over the desk's past plans. It contains no rule or preference for any one desk. Columns: task fit, confirmed hours, HR hours, hourly rate, rest hours, grade, clearance, days until the earliest certificate expires. Two-column orderings appear only when they beat every single column. When no ordering fits two thirds of the past plans, the tool also shows Maya's pick.
 
 ## Results on dev (240 tasks, 8 desks)
 
@@ -34,7 +34,7 @@ Final drafter, Ollama (4-bit) on an Apple M4 Pro:
 | Ours | on | 88.3% | 0.66 | 100% |
 | Ours | off | 57.5% | 2.32 | 80.4% |
 
-The gain over the Maya start is 52.9 points. The final drafter uses about 461 tokens per plan.
+The gain over the Maya start is 52.9 points locally and 53.7 points on the L4 (100.0%). The final drafter uses about 417 tokens per plan on the L4.
 
 ## How we got here
 
@@ -57,22 +57,23 @@ The single-call version (`entry.drafter:draft_direct`) scores 0.4 points more on
 
 **Where the human context belongs.** We use it before the model writes: the shortlist is already filtered. The people context is worth about 31 points (57.5% to 88.3%), and the approver context adds about 11 more.
 
+**Habits that one column cannot explain.** The kickoff said the hidden desks are more defence-focused, with staffing requirements that "can be quite interesting". We relabelled the 8 dev desks with random two-column habits and ran the final drafter on 65 of their tasks. The tool's top team was right for all 65, and the model was right first time on 98.5%. With single columns only, the tool's top team was right for about 66% of such tasks (train, offline). On the real desks the two-column rows never appear, so real dev scores do not change.
+
 **What did not work.** Without the totals (`draft_raw`), the 7B model scores 50.0%, near the Maya start. Models of 1.5B and 0.5B could not use the evidence reliably. Most of the gain comes from the evidence tool, and the model must still read it correctly.
 
 ## Confirmation on an L4 with vLLM
 
-We ran an earlier version (evidence in the prompt, 6 columns, 4 rows) with vLLM 0.11.0 (`--dtype half`) on one NVIDIA L4 through Hugging Face Jobs:
+We reran the final drafter with vLLM 0.11.0 (`--dtype half`) on one NVIDIA L4 through Hugging Face Jobs. That is the organisers' rerun GPU.
 
-| Maya arm | Right first time | Mean rounds | Seconds per task | Tokens (prompt + output) |
-|---|---|---|---|---|
-| full | 99.6% | 0.004 | 0.95 | 50,824 + 3,885 |
-| on | 88.8% | 0.65 | 1.57 | 89,731 + 6,475 |
-| off | 60.4% | 2.27 | 3.26 | 192,684 + 13,369 |
+| Maya arm | Right first time | Mean rounds | Escalation first time | Seconds per task | Tokens (prompt + output) | Tokens per plan |
+|---|---|---|---|---|---|---|
+| **full** | **100.0%** | **0** | **100%** | **1.78** | 92,724 + 7,283 | 417 |
+| on | 89.2% | 0.65 | 100% | 2.95 | 159,764 + 12,158 | 716 |
+| off | 57.9% | 2.38 | 80.4% | 6.27 | 347,550 + 25,810 | 1,556 |
 
-The L4 scores match the Ollama scores for that version. Compute for that L4 job: 0.45 GPU hours, including model load.
+The L4 score is 0.8 points above the local Ollama score (99.2%), inside the two-point rerun rule. An earlier version (evidence in the prompt, single call) scored 99.6% on the same L4 at 0.95 seconds per task. We added the two-column orderings after this run. They never appear on the real dev desks, and a local 40-task check after the change scored 100%. Escalation tasks use no tokens. Evaluation compute across both L4 jobs: 1.26 GPU hours, including model loads. No training.
 
 ## Honest limits
 
-- The tool assumes that a desk's habit is one ordering over one column. That is true for all 44 train and dev desks. A hidden desk with a different kind of habit gets weak evidence, and the tool then shows Maya's pick.
+- The tool covers habits that are one ordering over one column, or over two columns with grade or clearance first. All 44 train and dev desks use one column. A hidden desk with another kind of habit gets weak evidence, and the tool then shows Maya's pick.
 - We chose the 8 columns after we read the data. The orderings are generic, but the column list is ours.
-- The final tool-calling drafter has not yet been run on the L4.
