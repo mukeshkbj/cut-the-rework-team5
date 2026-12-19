@@ -59,7 +59,7 @@ The single-call version (`entry.drafter:draft_direct`) scores 0.4 points more on
 
 **Habits that one column cannot explain.** The kickoff said the hidden desks are more defence-focused, with staffing requirements that "can be quite interesting". We relabelled the 8 dev desks with random two-column habits and ran the final drafter on 65 of their tasks. The tool's top team was right for all 65, and the model was right first time on 98.5%. With single columns only, the tool's top team was right for about 66% of such tasks (train, offline). On the real desks the two-column rows never appear, so real dev scores do not change.
 
-**What did not work.** Without the totals (`draft_raw`), the 7B model scores 50.0%, near the Maya start. Models of 1.5B and 0.5B could not use the evidence reliably. Most of the gain comes from the evidence tool, and the model must still read it correctly.
+**What did not work.** Without the totals (`draft_raw`), the 7B model scores 50.0%, near the Maya start. Models of 1.5B and 0.5B could not use the evidence reliably. A shorter system message cut tokens by 13%, but on a 25-task sample the model then skipped the tool or misread it (20 of 25 right, against 25 of 25), so we kept the longer message. Most of the gain comes from the evidence tool, and the model must still read it correctly.
 
 ## Confirmation on an L4 with vLLM
 

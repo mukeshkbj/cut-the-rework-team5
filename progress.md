@@ -66,6 +66,12 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 - Synthetic two-column dev desks, 65 tasks: tool top row 100%, model right first time 98.5%. Single columns only: about 66% top row (train, offline).
 - docs/EXPLAINER.md written by a Sonnet 5.5 subagent (kit, Maya, our improvement).
 
+## Sunday dry run and cost check (Sat 18:10)
+
+- Dry run: dev files with answers removed, renamed to *_hidden; `python3 -m entry.predict hidden` took 4 min 37 s for 240 tasks, all lines have the 4 required keys, score 99.2%. Fake hidden files deleted afterwards.
+- Token split per task (25-task sample): call 1 = 188 prompt + 18 output, call 2 = 294 prompt + 22 output; 522 total.
+- Shorter system message: model skipped the tool (7/25), then with explicit steps 20/25 for 13% fewer tokens. Reverted; documented in WRITEUP.md.
+
 ## Remaining
 
 - Commit when the user asks.
