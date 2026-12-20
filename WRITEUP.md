@@ -65,4 +65,29 @@ What the tool saw on the hidden desks (no answers, so not a score): on every one
 - We chose the 8 columns after we read the data. The orderings are generic, but the column list is ours.
 - The hidden run used 4-bit Ollama; the organisers rerun FP16 vLLM. On dev the two differ by 0.8 points.
 
+## Lessons
+
+**What worked**
+
+- Reading the train data before writing a prompt. One afternoon of counting showed that every desk picks by one ordering. That finding set the whole design.
+- Giving the model counts, not tables. "Reproduces 10/10 past plans" is a fact a 7B model can act on. Raw rank tables with the same information scored 50.0%.
+- Letting Maya do the rules. The model never sees an ineligible person, and `_choose` accepts only people on Maya's shortlist, so a bad reply can pick a worse eligible person but never break a rule.
+- Measuring on the organisers' GPU early. One L4 job on Saturday gave the cost numbers and showed the local and L4 scores agree within 1 point.
+
+**Dead ends**
+
+- The kit's `maya_llm` prompt with the same 7B model: 40.0% on the first 40 dev tasks, below Maya alone. A long prompt with every column did not help the model find the habit.
+- Raw rank tables without totals (`draft_raw`): 50.0%. The model could not count matches itself.
+- Showing 4 evidence rows: 95.8%. Several weak orderings that picked the same team outvoted the one ordering that fitted 10 of 10. Showing each team once fixed it (99.2%).
+- Smaller models: Qwen2.5-1.5B 72.1%, 0.5B 53.8%, with the same tool. Reading the evidence needs the 7B model.
+- A shorter system message: 13% fewer tokens, but the model skipped the tool or misread it (20 of 25 right against 25 of 25). We kept the long one.
+- More history is not always better: 12 past plans scored 97.9% against 99.6% for 6 (single-call version). At 12 plans the evidence alone was right on every task, so the extra misses came from the model reading a longer list.
+
+**What we would do differently**
+
+- Score the tool's top pick alone on day one. We ran it only on Sunday, after the organisers asked. It scores the same as the full entry on dev (100.0%), and the model agreed with it on all 300 hidden tasks. Knowing that earlier would have moved our effort from prompt tuning to the cases the tool cannot settle, such as the tie on D046 and D053.
+- Log the model's tool arguments. We know it asked for 10 past plans on dev, but we did not log the hidden run's choices.
+- Rerun on the L4 after every change. The final L4 run predates the two-column orderings and the tie-break; we checked those changes locally only.
+- Test the note check against hostile notes. Every train, dev and hidden note carries the waiver flag, so the model's note check never ran on real data, and a note can try to steer it.
+
 How we got here, the past-plans sweep and the other experiments: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
