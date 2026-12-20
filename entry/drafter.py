@@ -212,6 +212,15 @@ def draft_raw(task, card, history, notes):
     return _draft(task, card, history, notes, SYSTEM_RAW, build_raw_prompt)
 
 
+def draft_tool_only(task, card, history, notes):
+    """No model: the tool's top ordering picks the team. Shows what the model adds."""
+    esc, ranked, pick = shortlist(task, card)
+    if esc:
+        return esc
+    _, rows = habit_evidence(task, card, history, ranked, N_HIST)
+    return _choose(task, card, ranked, pick, {"assigned": rows[0][2]} if rows else None)
+
+
 def _draft(task, card, history, notes, system, prompt):
     esc, ranked, pick = shortlist(task, card)
     if esc:

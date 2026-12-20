@@ -78,7 +78,21 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 - Train defence desk D032 has only 3 usable past plans; ties hid the right team (tool top row 94.0% on defence train desks).
 - Added HABIT_PRIOR tie-break (habit frequency across train desks). Defence train top row 100.0%; D032 with model 75.0% to 97.5%; dev 40-task check 100%.
 
+## Deck and run chart (Sat 18:50)
+
+- Private repo: https://github.com/mukeshkbj/cut-the-rework-team5 (main and team5-entry pushed).
+- Deck (7 slides, private artifact): https://claude.ai/artifact/VxzqqeK6ffwLxBzKYtKYN8. Slide 6 is the by-desk heatmap. The results slide holds a `[__%]` placeholder for the hidden score.
+- Run chart generator (scratchpad, not in the repo): `runs_viz.py` reads `runs/*/summary.json` and `rows.jsonl`.
+- Pre-public scan (Sun 08:20): no tokens, emails or local paths in tracked files.
+
+## Hidden run (Sun 12:15)
+
+- Organisers confirmed (12:00): a generic helper that scores options against past plans is allowed under rule 1 if declared and the model makes the final choice.
+- Kit pulled: `hidden/` and `ctr/predict_hidden.py` copied into the repo.
+- Ran once: `CTR_BASE_URL=http://localhost:11434/v1 CTR_MODEL=qwen2.5:7b-instruct CTR_HISTORY=6 python3 -m ctr.predict_hidden --drafter entry.drafter:draft --maya full`. 300 predictions, 267 s, 0 unreadable. Checked: ids in order, 4 keys, headcount, roster, approver. 58 escalations.
+- Tool-only comparison (organisers' tip): `draft_tool_only` on dev full 100.0%, on 89.2%, off 60.0%. Hidden: the model matched the tool's top team on 300/300. All 33 hidden notes carry the waiver flag.
+
 ## Remaining
 
-- Commit when the user asks.
-- Sunday: run once on hidden inputs, write predictions_hidden.jsonl, push the public repo, post in #submissions.
+- User OK, then make the repo public.
+- User posts the link in #submissions by 15:00.

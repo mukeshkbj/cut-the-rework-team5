@@ -63,6 +63,12 @@ The single-call version (`entry.drafter:draft_direct`) scores 0.4 points more on
 
 **What did not work.** Without the totals (`draft_raw`), the 7B model scores 50.0%, near the Maya start. Models of 1.5B and 0.5B could not use the evidence reliably. A shorter system message cut tokens by 13%, but on a 25-task sample the model then skipped the tool or misread it (20 of 25 right, against 25 of 25), so we kept the longer message. Most of the gain comes from the evidence tool, and the model must still read it correctly.
 
+**What the model adds.** The organisers asked teams to report the tool's top pick on its own beside the full entry. `entry.drafter:draft_tool_only` uses Maya's shortlist and the tool's top row, with no model call. On dev it scores 100.0% right first time with full context, 89.2% with people context and 60.0% with none (`runs/tool-only-h6-*`). The full entry scores 100.0%, 89.2% and 57.9% on the L4. On the hidden desks the model chose the tool's top team on all 300 tasks. So on this data the model adds no measurable accuracy over the top pick. It makes the final choice, as rule 1 requires. It also reads notes that ask to bend a rule without the waiver flag. On the hidden desks all 33 notes carry the flag, so Maya escalates them first.
+
+## Hidden run
+
+One run on Sunday after the 12:00 release, with `python -m ctr.predict_hidden --drafter entry.drafter:draft --maya full`, local Ollama `qwen2.5:7b-instruct`, `CTR_HISTORY=6`. 300 tasks on 10 desks in 267 seconds. Every line has the four keys, and every plan that is not an escalation has the right headcount from the roster and an approver. 58 tasks escalate.
+
 ## Confirmation on an L4 with vLLM
 
 We reran the final drafter with vLLM 0.11.0 (`--dtype half`) on one NVIDIA L4 through Hugging Face Jobs. That is the organisers' rerun GPU.
@@ -73,7 +79,7 @@ We reran the final drafter with vLLM 0.11.0 (`--dtype half`) on one NVIDIA L4 th
 | on | 89.2% | 0.65 | 100% | 2.95 | 159,764 + 12,158 | 716 |
 | off | 57.9% | 2.38 | 80.4% | 6.27 | 347,550 + 25,810 | 1,556 |
 
-The L4 score is 0.8 points above the local Ollama score (99.2%), inside the two-point rerun rule. An earlier version (evidence in the prompt, single call) scored 99.6% on the same L4 at 0.95 seconds per task. We added the two-column orderings after this run. They never appear on the real dev desks, and a local 40-task check after the change scored 100%. Escalation tasks use no tokens. Evaluation compute across both L4 jobs: 1.26 GPU hours, including model loads. No training.
+The L4 score is 0.8 points above the local Ollama score (99.2%), inside the two-point rerun rule. An earlier version (evidence in the prompt, single call) scored 99.6% on the same L4 at 0.95 seconds per task. We added the two-column orderings and the tie-break after this run. Neither changes the evidence on the real dev desks, and a local 40-task check after each change scored 100%. Escalation tasks use no tokens. Evaluation compute across both L4 jobs: 1.26 GPU hours, including model loads. No training.
 
 ## Honest limits
 
