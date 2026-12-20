@@ -56,9 +56,12 @@ The organisers asked teams to report the tool's top pick on its own beside the f
 
 One run on Sunday after the 12:00 release, with `python -m ctr.predict_hidden --drafter entry.drafter:draft --maya full`, local Ollama `qwen2.5:7b-instruct` at temperature 0. The model chooses how many past plans to read (on dev it always asked for 10); `CTR_HISTORY=6` is only the fallback when it gives no number. 300 tasks on 10 desks in 267 seconds. Every line has the four keys, and every plan that is not an escalation has the right headcount from the roster and an approver. 58 tasks escalate.
 
+What the tool saw on the hidden desks (no answers, so not a score): on every one of the 10 desks, a single-column ordering reproduces all of the desk's past plans the tool checked (7 to 10 per desk, including the 4 defence-style desks). No two-column ordering was needed. On D046 and D053, "fewest confirmed hours" and "fewest HR hours" tie. The tie-break put confirmed hours first. The two orderings pick different teams on 7 tasks (D046-T019, T030, T041; D053-T016, T022, T025, T039).
+
 ## Honest limits
 
-- The tool covers habits that are one ordering over one column, or over two columns with grade or clearance first. All 44 train and dev desks use one column. A hidden desk with another kind of habit gets weak evidence, and the tool then shows Maya's pick.
+- The tool covers habits that are one ordering over one column, or over two columns with grade or clearance first. All 44 train and dev desks and all 10 hidden desks fit a single column. A desk with another kind of habit would get weak evidence, and the tool would then show Maya's pick.
+- When two habits fit every past plan, the tie-break uses how common each habit is on the train desks. If a hidden desk follows the less common one, its 3 or 4 tied tasks miss.
 - We chose the 8 columns after we read the data. The orderings are generic, but the column list is ours.
 - The hidden run used 4-bit Ollama; the organisers rerun FP16 vLLM. On dev the two differ by 0.8 points.
 
