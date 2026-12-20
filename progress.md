@@ -92,6 +92,11 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 - Ran once: `CTR_BASE_URL=http://localhost:11434/v1 CTR_MODEL=qwen2.5:7b-instruct CTR_HISTORY=6 python3 -m ctr.predict_hidden --drafter entry.drafter:draft --maya full`. 300 predictions, 267 s, 0 unreadable. Checked: ids in order, 4 keys, headcount, roster, approver. 58 escalations.
 - Tool-only comparison (organisers' tip): `draft_tool_only` on dev full 100.0%, on 89.2%, off 60.0%. Hidden: the model matched the tool's top team on 300/300. All 33 hidden notes carry the waiver flag.
 
+## Pre-submission reviews (Sun 12:30-13:00)
+
+- GPT-6.3 Astra: no disqualifying issue; 5 fixes applied (L4 pre-change note, local compute, README fresh-clone steps, sweep claim, write-up moved experiments to docs/EXPERIMENTS.md). Commit 162f383.
+- Gemini Hydrogen and Gemini Neon failed on account limits; Grok 4.7 ran instead: every hidden desk fits one column; D046/D053 tie on 7 tasks. Verified and added to WRITEUP. Commit 8265a75.
+
 ## Remaining
 
 - User OK, then make the repo public.
