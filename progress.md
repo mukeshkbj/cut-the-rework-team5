@@ -94,13 +94,17 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 
 ## Pre-submission reviews (Sun 12:30-13:00)
 
-- GPT-6.3 Astra: no disqualifying issue; 5 fixes applied (L4 pre-change note, local compute, README fresh-clone steps, sweep claim, write-up moved experiments to docs/EXPERIMENTS.md). Commit 162f383.
-- Gemini Hydrogen and Gemini Neon failed on account limits; Grok 4.7 ran instead: every hidden desk fits one column; D046/D053 tie on 7 tasks. Verified and added to WRITEUP. Commit 8265a75.
+- GPT-6.3 Astra: no disqualifying issue; 5 fixes applied (L4 pre-change note, local compute, README fresh-clone steps, sweep claim, write-up moved experiments to docs/EXPERIMENTS.md). Commit ecbd5d3.
+- Gemini Hydrogen and Gemini Neon failed on account limits; Grok 4.7 ran instead: every hidden desk fits one column; D046/D053 tie on 7 tasks. Verified and added to WRITEUP. Commit 70def09.
 
 ## Submitted (Sun 12:55)
 
-- Repo made public with the user's OK: https://github.com/mukeshkbj/cut-the-rework-team5 (HEAD 0e96804 at submission).
+- Repo made public with the user's OK: https://github.com/mukeshkbj/cut-the-rework-team5 (HEAD f86f63a at submission).
 - Posted in #submissions at 12:55 as "Team 5 · Mukesh (solo) · Stream 2, Scaffold It" with the repo link and dev summary.
+
+## Email rewrite (Sun 13:55)
+
+- With the user's OK, all 10 commits rewritten from the personal email to the GitHub noreply address and force-pushed (main and team5-entry). File contents unchanged. Repo `user.email` now set to the noreply address. Backup bundle kept in the session scratchpad.
 
 ## Remaining
 
