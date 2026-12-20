@@ -81,7 +81,7 @@ What the tool saw on the hidden desks (no answers, so not a score): on every one
 - Showing 4 evidence rows: 95.8%. Several weak orderings that picked the same team outvoted the one ordering that fitted 10 of 10. Showing each team once fixed it (99.2%).
 - Smaller models: Qwen2.5-1.5B 72.1%, 0.5B 53.8%, with the same tool. Reading the evidence needs the 7B model.
 - A shorter system message: 13% fewer tokens, but the model skipped the tool or misread it (20 of 25 right against 25 of 25). We kept the long one.
-- More history is not always better: 12 past plans scored 97.9% against 99.6% for 6 (single-call version). At 12 plans the evidence alone was right on every task, so the extra misses came from the model reading a longer list.
+- More history looked worse but was not: 12 past plans scored 97.9% against 99.6% for 6 in an early single-call version (6 columns, 4 rows). We retested on Sunday with the current single-call format (8 columns, each team once): 12 plans and 6 plans both score 99.6% (`runs/direct8-show2-h12-full`). In all 8 misses across the four runs, the tool's top row was right and fitted every past plan. The misses come from the model choosing the second row, not from weak evidence, and the early dip did not survive the format change.
 
 **What we would do differently**
 

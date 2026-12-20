@@ -19,7 +19,7 @@ The single-call version (`entry.drafter:draft_direct`) scores 0.4 points more on
 
 ## What the runs show
 
-**Fewest past plans** (evidence in the prompt, 6 columns): 1 plan 70.8%, 2 plans 89.2%, 3 plans 92.9%, 6 plans 99.6%, 12 plans 97.9%. With fewer plans, two orderings often explain the history equally well. At 12 plans the evidence alone picks the right team for every dev task, so the extra errors come from the model.
+**Fewest past plans** (evidence in the prompt, 6 columns): 1 plan 70.8%, 2 plans 89.2%, 3 plans 92.9%, 6 plans 99.6%, 12 plans 97.9%. With fewer plans, two orderings often explain the history equally well. At 12 plans the evidence alone picks the right team for every dev task, so the extra errors come from the model. Sunday retest with the current single-call format (8 columns, each team once): 6 and 12 plans both 99.6%. Every miss in the four runs (5 at 12 plans and 1 at 6 in the early version; 1 each in the retest) had the right team in the top row with a perfect fit; the model took the second row. Three of the five early misses are on D038.
 
 **Where the human context belongs.** We use it before the model writes: the shortlist is already filtered. The people context is worth about 31 points (57.5% to 88.3%), and the approver context adds about 11 more.
 
