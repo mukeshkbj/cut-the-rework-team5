@@ -1,1 +1,10 @@
-{"model": "Qwen/Qwen2.5-7B-Instruct", "licence": "Apache-2.0", "params_b": 7.6, "gpu": "L4 (Hugging Face Jobs, vLLM 0.11.0, --dtype half)", "train_gpu_hours": 0.0, "eval_gpu_hours": 1.26, "tokens_per_plan": 417}
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "licence": "Apache-2.0",
+  "params_b": 7.6,
+  "gpu": "L4 (Hugging Face Jobs, vLLM 0.11.0, --dtype half)",
+  "train_gpu_hours": 0.0,
+  "eval_gpu_hours": 1.26,
+  "tokens_per_plan": 417,
+  "local_eval": "Apple M4 Pro integrated GPU, Ollama 4-bit: about 1.53 wall-clock hours across all local runs in runs/, including the 267-second hidden run"
+}
