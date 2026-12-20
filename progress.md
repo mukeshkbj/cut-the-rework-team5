@@ -97,7 +97,11 @@ User decision (Sat evening): Stream 2 (Scaffold it) only. No Stream 3 reviewer, 
 - GPT-6.3 Astra: no disqualifying issue; 5 fixes applied (L4 pre-change note, local compute, README fresh-clone steps, sweep claim, write-up moved experiments to docs/EXPERIMENTS.md). Commit 162f383.
 - Gemini Hydrogen and Gemini Neon failed on account limits; Grok 4.7 ran instead: every hidden desk fits one column; D046/D053 tie on 7 tasks. Verified and added to WRITEUP. Commit 8265a75.
 
+## Submitted (Sun 12:55)
+
+- Repo made public with the user's OK: https://github.com/mukeshkbj/cut-the-rework-team5 (HEAD 0e96804 at submission).
+- Posted in #submissions at 12:55 as "Team 5 · Mukesh (solo) · Stream 2, Scaffold It" with the repo link and dev summary.
+
 ## Remaining
 
-- User OK, then make the repo public.
-- User posts the link in #submissions by 15:00.
+- 15:10 top five and presentations (deck: 7 slides; the `[__%]` hidden-score card waits for the organisers' score).
